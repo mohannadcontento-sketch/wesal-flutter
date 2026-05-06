@@ -69,7 +69,7 @@ class ApiService {
     final token = await _getStoredToken();
     if (token != null) {
       _dio.options.headers['Authorization'] = 'Bearer $token';
-      _dio.options.headers['Cookie'] = 'token=$token';
+      _dio.options.headers['Cookie'] = 'wesal-session=$token';
     }
   }
 
@@ -205,12 +205,15 @@ class ApiService {
         },
       );
 
-      // استخراج الرمز من Set-Cookie أو من الاستجابة
+      // استخراج الرمز من Set-Cookie (wesal-session) أو من الاستجابة
       String? token;
       final setCookie = response.headers.value('set-cookie');
-      if (setCookie != null && setCookie.contains('token=')) {
-        final match = RegExp(r'token=([^;]+)').firstMatch(setCookie);
+      if (setCookie != null) {
+        // يبحث عن wesal-session أولاً (المستخدم في API الحقيقي)
+        var match = RegExp(r'wesal-session=([^;]+)').firstMatch(setCookie);
         token = match?.group(1);
+        // إذا لم يجدها، يبحث عن token=
+        token ??= RegExp(r'token=([^;]+)').firstMatch(setCookie)?.group(1);
       }
 
       // إذا لم نجد الرمز في الكوكيز، نبحث في الجسم
@@ -947,7 +950,7 @@ class _AuthInterceptor extends Interceptor {
     final token = await _apiService._getStoredToken();
     if (token != null && !options.headers.containsKey('Authorization')) {
       options.headers['Authorization'] = 'Bearer $token';
-      options.headers['Cookie'] = 'token=$token';
+      options.headers['Cookie'] = 'wesal-session=$token';
     }
     handler.next(options);
   }

@@ -35,7 +35,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
     if (mounted) {
       Navigator.of(context).pushReplacementNamed(
-        loggedIn ? '/home' : '/login',
+        loggedIn ? '/main' : '/login',
       );
     }
   }

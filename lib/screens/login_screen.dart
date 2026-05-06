@@ -46,7 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() => _isLoading = false);
 
     if (result.success && result.data != null) {
-      Navigator.of(context).pushReplacementNamed('/home');
+      Navigator.of(context).pushReplacementNamed('/main');
     } else {
       setState(() {
         _errorMessage = result.error ?? 'فشل تسجيل الدخول';

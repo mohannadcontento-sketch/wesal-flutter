@@ -65,7 +65,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           backgroundColor: WesalTheme.success,
         ),
       );
-      Navigator.of(context).pushReplacementNamed('/home');
+      Navigator.of(context).pushReplacementNamed('/main');
     } else {
       setState(() {
         _errorMessage = result.error ?? 'فشل إنشاء الحساب';

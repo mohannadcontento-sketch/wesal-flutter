@@ -13,6 +13,7 @@ import 'screens/create_post_screen.dart';
 import 'screens/bookmarks_screen.dart';
 import 'screens/post_detail_screen.dart';
 import 'screens/settings_screen.dart';
+import 'screens/main_screen.dart';
 
 class WesalApp extends StatelessWidget {
   const WesalApp({super.key});
@@ -41,6 +42,7 @@ class WesalApp extends StatelessWidget {
         '/login': (context) => const LoginScreen(),
         '/register': (context) => const RegisterScreen(),
         '/home': (context) => const HomeScreen(),
+        '/main': (context) => const MainScreen(),
         '/profile': (context) => const ProfileScreen(),
         '/doctors': (context) => const DoctorsScreen(),
         '/appointments': (context) => const AppointmentsScreen(),
